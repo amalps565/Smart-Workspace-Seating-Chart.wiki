@@ -4,7 +4,7 @@
 
 | Topic | Decision | Why |
 |---|---|---|
-| Backend | Java 21, Spring Boot 3 | Mature transaction, locking, and WebSocket support |
+| Backend | Java 21, Spring Boot 4 | Mature transaction, locking, and WebSocket support |
 | Frontend | React + TypeScript + Vite | Fine-grained rendering control for a live grid |
 | Database | PostgreSQL via Docker Compose | Real row locking (`SELECT ... FOR UPDATE`) and constraints, which the race fix depends on |
 | Integration tests | Testcontainers PostgreSQL, not H2 | H2's locking differs from Postgres, so race tests against it prove little |

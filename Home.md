@@ -39,7 +39,7 @@ See [[Problem Statement]] for details.
 
 | Layer    | Technology |
 | -------- | ---------- |
-| Backend  | Java 21, Spring Boot 3, Spring Data JPA, Flyway, Spring Security (JWT), WebSocket (STOMP) |
+| Backend  | Java 21, Spring Boot 4, Spring Data JPA, Flyway, Spring Security (JWT), WebSocket (STOMP) |
 | Frontend | React, TypeScript, Vite, TanStack Query, `@stomp/stompjs` |
 | Database | PostgreSQL (Docker Compose) |
 | Testing  | JUnit 5 + Testcontainers, Vitest + Testing Library, Playwright |
