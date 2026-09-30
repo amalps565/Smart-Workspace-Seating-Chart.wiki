@@ -4,7 +4,8 @@
 
 ```mermaid
 flowchart LR
-    A["/create-issue"] --> B["/start-issue N"]
+    A["/create-issue"] --> T["/triage-issue N"]
+    T --> B["/start-issue N"]
     B --> C[Implement + tests<br/>+ CHANGELOG entry]
     C --> D[Open PR<br/>'Closes #N']
     D --> E["/pr-review N"]
@@ -14,11 +15,20 @@ flowchart LR
 | Step | Skill | What it does |
 |---|---|---|
 | File | `/create-issue <description>` | Drafts a bug, feature, or task issue from a template, checks for duplicates, and creates it after you approve |
+| Triage | `/triage-issue [<n> \| --all]` | Classifies type, area, severity, and roadmap milestone; finds duplicates, missing information, and dependencies; recommends labels and next steps, and applies them after you approve |
 | Start | `/start-issue <n>` | Reads the issue, assigns you, creates the branch, plans, and implements after you approve |
-| Review | `/pr-review <n> [--post]` | Checks the PR against the linked issue and the `CLAUDE.md` rules, then reports findings. Posts them only if you ask |
+| Review | `/pr-review <n> [--post]` | Checks the PR against the linked issue and the `CLAUDE.md` rules, including a required changelog entry, then reports findings. Posts them only if you ask |
 | Merge | `/merge-pr <n>` | Checks CI, reviews, conflicts, and migration numbers; merges after you confirm; cleans up branches |
 
-All four skills ask before doing anything visible to others: creating issues, posting reviews, or merging.
+All five skills ask before doing anything visible to others: creating issues, changing labels, posting reviews, or merging.
+
+## Labels
+
+| Label | Use |
+|---|---|
+| `bug`, `enhancement`, `documentation`, `accessibility` | Type |
+| `backend`, `frontend` | Area. Both labels if a change crosses the contract |
+| `concurrency` | Race conditions, locking, and concurrent requests |
 
 ## Branches
 
@@ -51,7 +61,7 @@ CLAUDE.md                 shared rules and contract (loaded at startup)
 backend/CLAUDE.md         loaded when working in backend/
 frontend/CLAUDE.md        loaded when working in frontend/
 .claude/
-├── skills/               create-issue, start-issue, pr-review, merge-pr
+├── skills/               create-issue, triage-issue, start-issue, pr-review, merge-pr
 ├── agents/               senior-java-engineer, senior-frontend-engineer, senior-qa-engineer
 └── settings.json         shared permissions (committed)
 ```
