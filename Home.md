@@ -2,7 +2,7 @@
 
 An interactive **Office Hot-Desking Map**. Employees see an office floor as a grid of desks, watch desk statuses change in real time, and click a desk to reserve it for the day.
 
-> **Status:** design phase. The decisions, contract, and architecture on this wiki are agreed; application code hasn't been scaffolded yet. Anything marked *planned* isn't built.
+> **Status:** all eight issues are built. The backend, frontend, and end-to-end tests are on `main`. See [[Roadmap]].
 
 ## The problem
 
@@ -19,7 +19,7 @@ See [[Problem Statement]] for details.
 **Overview**
 - [[Problem Statement]]: the three problems and the expected behavior
 - [[Decisions and Assumptions]]: stack, booking rules, and what was assumed
-- [[Getting Started]]: prerequisites and planned setup commands
+- [[Getting Started]]: prerequisites, running the app, and running the tests
 - [[Roadmap]]: milestones from scaffolding to end-to-end tests
 
 **Design**

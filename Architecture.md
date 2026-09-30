@@ -1,6 +1,6 @@
 # Architecture
 
-> *Planned.* This describes the agreed design; the code hasn't been scaffolded yet.
+> Built as designed: Spring Boot 4.1 backend, React + Vite frontend, PostgreSQL 17.
 
 ## System overview
 
@@ -43,7 +43,8 @@ Smart-Workspace-Seating-Chart/
 ├── frontend/               React + TypeScript app (Vite)
 │   ├── CLAUDE.md           frontend commands and conventions
 │   └── CHANGELOG.md
-└── docker-compose.yml      PostgreSQL for local development (planned)
+├── e2e/                    Playwright end-to-end tests
+└── docker-compose.yml      PostgreSQL 17 for local development
 ```
 
 ## Backend

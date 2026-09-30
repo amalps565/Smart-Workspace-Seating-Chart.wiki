@@ -1,6 +1,6 @@
 # Frontend Design
 
-> *Planned.* React + TypeScript + Vite in `frontend/`.
+> React 19 + TypeScript + Vite in `frontend/`. Source: `frontend/src/features/floor/` (store, socket, grid, cells) and `frontend/src/features/bookings/`.
 
 ## Pages
 

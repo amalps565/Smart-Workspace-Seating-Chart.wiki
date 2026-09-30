@@ -1,6 +1,6 @@
 # Testing Strategy
 
-> *Planned.* Test commands are listed in `backend/CLAUDE.md` and `frontend/CLAUDE.md` once the code exists.
+> Commands are in `backend/CLAUDE.md`, `frontend/CLAUDE.md`, and the `e2e/` section of the root `CLAUDE.md`.
 
 ## Test levels
 
@@ -10,7 +10,7 @@
 | Backend integration | JUnit 5 + **Testcontainers PostgreSQL** | Booking and cancel rules, every error code, constraints, authorization |
 | Backend concurrency | JUnit 5 + Testcontainers | The race fix (recipe below) |
 | Frontend unit | Vitest + Testing Library + MSW | Store rules, cell rendering, optimistic booking and rollback |
-| End to end | Playwright | Critical flows across the real backend and database |
+| End to end | Playwright, in the top-level `e2e/` package | Critical flows across the real backend, frontend, and database |
 
 Integration and concurrency tests never use H2. Its locking behaves differently from PostgreSQL's.
 

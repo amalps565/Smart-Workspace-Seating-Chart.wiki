@@ -1,6 +1,6 @@
 # API Reference
 
-> *Planned.* This is the agreed contract. The backend and frontend both depend on it, so any change must update both sides in the same PR.
+> This is the contract the backend and frontend implement. Any change must update both sides in the same PR, and the root `CLAUDE.md` in the repo.
 
 All endpoints except login need `Authorization: Bearer <jwt>`. Dates are `YYYY-MM-DD` in the office's time zone.
 
@@ -23,8 +23,10 @@ Request:
 { "username": "alice", "password": "..." }
 ```
 Responses:
-- `200` with `{ "token": "<jwt>" }`
-- `401` for invalid credentials
+- `200` with `{ "token": "<jwt>", "username": "alice", "displayName": "Alice Anders" }`
+- `401` `INVALID_CREDENTIALS`
+
+Every other `/api/**` call without a valid token returns `401` `UNAUTHORIZED`.
 
 ### `GET /api/floors`
 
@@ -47,13 +49,15 @@ Returns the whole grid for one date, plus the current version of each desk.
   "neighbourMode": "ORTHOGONAL",
   "cells": [
     { "id": 101, "row": 0, "col": 0, "type": "DESK", "label": "3-A1",
-      "status": "BOOKED", "bookedBy": "Alice", "bookingId": 555, "seq": 1042 },
-    { "id": 102, "row": 0, "col": 1, "type": "WALKWAY" }
+      "status": "BOOKED", "bookedBy": "Alice Anders", "bookedByUsername": "alice",
+      "bookingId": 555, "seq": 1042 },
+    { "id": 107, "row": 0, "col": 6, "type": "WALKWAY", "label": null,
+      "status": null, "bookedBy": null, "bookedByUsername": null, "bookingId": null, "seq": null }
   ]
 }
 ```
 
-`bookingId` is included only on your own booking, so you can cancel it.
+`row` and `col` are 0-based. `bookingId` is included only on your own booking, so you can cancel it. The snapshot takes a fixed two queries, whatever the floor size.
 
 ### `POST /api/bookings`
 
@@ -64,12 +68,14 @@ Request:
 
 | Status | Code | Meaning |
 |---|---|---|
-| `201` | | Booked. The body is the booking. |
-| `400` | `INVALID_DATE`, `NOT_A_DESK` | The request can't be booked |
+| `201` | | Booked. The body is `{ id, deskId, floorId, date, seq }`; `seq` equals the `seq` in the WebSocket update for this booking. |
+| `400` | `INVALID_DATE`, `NOT_A_DESK`, `VALIDATION_ERROR` | The request can't be booked, or a field is missing or malformed |
 | `404` | `NOT_FOUND` | Unknown desk |
 | `409` | `DESK_TAKEN` | The desk is already booked that day |
 | `409` | `SPACING_VIOLATION` | A neighbour is booked that day |
 | `409` | `ALREADY_BOOKED_TODAY` | You already have a booking that day |
+
+When several rules fail, the code returned is `DESK_TAKEN`, then `ALREADY_BOOKED_TODAY`, then `SPACING_VIOLATION`.
 
 ### `DELETE /api/bookings/{id}`
 

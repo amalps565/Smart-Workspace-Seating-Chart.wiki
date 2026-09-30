@@ -79,7 +79,7 @@ The QA agent finds and demonstrates problems. It then hands the failing test to 
 ### Shared permissions
 
 `.claude/settings.json` does two things:
-- **Allowed without asking:** read-only git and `gh` commands, plus the planned build, lint, and test commands.
+- **Allowed without asking:** read-only git and `gh` commands, plus the build, lint, and test commands.
 - **Blocked:** reading `.env` files, force-pushing, `git reset --hard`, and `docker compose down -v`.
 
 Personal settings go in `.claude/settings.local.json`, which is gitignored.

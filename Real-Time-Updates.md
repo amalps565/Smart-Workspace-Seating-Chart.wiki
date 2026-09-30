@@ -1,11 +1,13 @@
 # Real-Time Updates
 
-> *Planned.*
+> STOMP over WebSocket at `/ws`, published by the backend after each commit and applied by the frontend store.
 
 ## Transport
 
 - **STOMP over WebSocket**, handled by Spring's WebSocket support on the server and `@stomp/stompjs` in the browser.
-- The JWT is checked on the STOMP connection, just like on REST calls.
+- **Endpoint:** `/ws`, plain WebSocket with no SockJS. The Vite dev server proxies it to the backend.
+- **Auth:** send `Authorization: Bearer <jwt>` as a STOMP CONNECT header. A CONNECT without a valid JWT gets an ERROR frame and is closed.
+- Clients may only SUBSCRIBE to `/topic/floors/{floorId}/{date}`; SEND is rejected. Heartbeats run every 10 seconds.
 - **Topic:** `/topic/floors/{floorId}/{date}`. Clients subscribe to the floor and date they're viewing.
 
 ## Message
@@ -13,11 +15,12 @@
 One message per desk change:
 
 ```json
-{ "deskId": 101, "date": "2026-10-02", "status": "BOOKED", "bookedBy": "Alice", "seq": 1043 }
+{ "deskId": 101, "date": "2026-10-02", "status": "BOOKED", "bookedBy": "Alice Anders", "bookedByUsername": "alice", "seq": 1043 }
 ```
 
 - `status` is `AVAILABLE` or `BOOKED`.
-- `seq` comes from the Postgres sequence `desk_status_seq` and increases for every change to a desk.
+- `bookedBy` and `bookedByUsername` are null when the desk becomes available. Messages carry no `bookingId`; the frontend looks it up with `GET /api/bookings/me` when needed.
+- `seq` comes from the Postgres sequence `desk_status_seq`, increases for every change to a desk, and equals the `seq` in the `POST /api/bookings` response. The frontend marks a desk as yours when `bookedByUsername` matches the signed-in user.
 
 ## Server rules
 

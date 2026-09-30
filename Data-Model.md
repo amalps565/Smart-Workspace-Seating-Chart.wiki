@@ -1,6 +1,6 @@
 # Data Model
 
-> *Planned.* The schema will be created by Flyway migrations in `backend/src/main/resources/db/migration`.
+> The schema is created by Flyway migrations in `backend/src/main/resources/db/migration` (`V1__schema.sql`, `V2__seed.sql`).
 
 ```mermaid
 erDiagram
@@ -29,6 +29,7 @@ erDiagram
         int col
         text type "DESK, WALKWAY, WALL, ROOM"
         text label
+        bigint last_seq "latest seq for this desk"
     }
     BOOKINGS {
         bigint id PK
@@ -54,5 +55,6 @@ erDiagram
 - **Cancelling deletes the booking row.** That keeps both unique constraints simple, with no need for a "cancelled" status.
 - **`floor_id` on `bookings`** is kept alongside `desk_id` so the spacing check and the snapshot can query one floor and date directly.
 - **Versioning:** a Postgres sequence, `desk_status_seq`, gives every desk status change (book or cancel) an increasing number called `seq`. The desk rows are locked while they change, so each desk's `seq` values always increase in commit order. Clients use `seq` to drop stale updates. See [[Real-Time Updates]].
-- **Seed data** (demo users and a sample floor of about 8×12 cells) is created by a Flyway migration.
+- **`cells.last_seq`** holds the desk's latest `seq`. It's written in the same locked transaction as every book or cancel, and the snapshot returns it, so clients can safely drop updates they already reflect.
+- **Seed data** (`V2__seed.sql`): five users (`alice`, `bob`, `carol`, `dave`, `erin`, password `password`, bcrypt-hashed); **Floor 3**, 8 × 12, `ORTHOGONAL`, with column 6 a walkway and desks `3-A1` to `3-H12`; and **Floor 4**, 4 × 6, `ALL`, desks `4-A1` to `4-D6`.
 - **Indexes:** `bookings(floor_id, date)` for snapshots and spacing checks. The unique constraints cover desk and user lookups by date.
