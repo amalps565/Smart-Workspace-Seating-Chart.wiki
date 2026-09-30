@@ -4,6 +4,7 @@
 - [[Problem Statement]]
 - [[Decisions and Assumptions]]
 - [[Getting Started]]
+- [[Troubleshooting]]
 - [[Roadmap]]
 
 **Design**

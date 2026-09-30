@@ -43,6 +43,8 @@ Open **http://localhost:5173** and sign in:
 
 ### Port 5432 already in use?
 
+See [[Troubleshooting]] for this and other local problems.
+
 If a local PostgreSQL service already uses 5432, the backend fails with `password authentication failed for user "seating"`. Either:
 - run Compose on another port: `POSTGRES_PORT=5433 docker compose up -d --wait`, then start the backend with `DB_URL=jdbc:postgresql://localhost:5433/seating`; or
 - skip Compose: run `./mvnw spring-boot:test-run` in `backend/` for a throwaway Testcontainers database.

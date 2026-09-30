@@ -20,6 +20,7 @@ See [[Problem Statement]] for details.
 - [[Problem Statement]]: the three problems and the expected behavior
 - [[Decisions and Assumptions]]: stack, booking rules, and what was assumed
 - [[Getting Started]]: prerequisites, running the app, and running the tests
+- [[Troubleshooting]]: fixes for common local problems (ports, memory, Windows)
 - [[Roadmap]]: milestones from scaffolding to end-to-end tests
 
 **Design**
